@@ -1,0 +1,8 @@
+{
+  "name": "BODY RESET STUDIO",
+  "short_name": "BODY RESET",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }],
+  "theme_color": "#FAF7F2",
+  "background_color": "#FAF7F2",
+  "display": "browser"
+}

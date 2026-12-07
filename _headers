@@ -1,0 +1,13 @@
+# Netlify のレスポンスヘッダー設定（サイト直下に置く）
+
+/*
+  # 【ポートフォリオ公開中】架空の店舗のため、すべてのページ・ファイルを検索結果に載せない
+  # （実店舗として公開するときは、この行を削除する）
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 画像・CSS・JS はブラウザに1週間保存（変更した場合はファイル名を変えると確実に反映される）
+/assets/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  BODY RESET STUDIO — 体験予約LP（ポートフォリオ作品：掲載情報はすべて架空）
+  ホームページへの組み込み手順・差し替え一覧は SEO_GUIDE.md を参照。
+
+  ■ 公開前に一括置換するもの
+    https://warm-bunny-597429.netlify.app  → 公開中のURL（独自ドメインを取得したら一括で置き換える。末尾スラッシュなし）
+    03-0000-1234 / +81-3-0000-1234 / tel:0300001234 → 実際の電話番号（現在は架空）
+    〒150-0000 東京都渋谷区〇〇1-2-3 サンプルビル2F → 実際の住所（現在は架空・伏せ字）
+    info@example.com    → 実際のメールアドレス（現在は架空）
+    構造化データ → 実際の住所が決まったら geo（緯度経度）と hasMap（地図URL）を追加
+
+  ■ ファイル構成
+    index.html              … このページ
+    assets/css/style.css    … 見た目（全ページ共通。色・フォントは冒頭の変数で一括変更）
+    assets/js/main.js       … 動き（メニュー・フェードイン・フォーム）
+
+  ■ パーツの区分（コメントで明示）
+    [共通]       全ページで同じ内容を使う（ヘッダー・フッター・共通JSON-LD 等）
+    [ページ固有] このページだけの内容（title・description・canonical・ページJSON-LD 等）
+  ================================================================
+-->
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== [ページ固有] ページごとに必ず書き換える ===== -->
+  <title>BODY RESET STUDIO｜姿勢から体を整えるピラティス×整体サロン</title>
+  <meta name="description" content="BODY RESET STUDIOは、ピラティスと整体を組み合わせ、肩こりや腰痛など不調の根本的な原因にアプローチし、健やかな姿勢を目指すサロンです。表参道駅徒歩5分。肩こり・腰痛・猫背にお悩みの30〜40代の働く女性へ。初回体験 3,980円（税込）受付中。">
+  <!-- 正規URL：このページ自身のURL。下層に移すなら https://warm-bunny-597429.netlify.app/trial/ のように変更 -->
+  <link rel="canonical" href="https://warm-bunny-597429.netlify.app/">
+  <!-- LCP（最初に大きく表示される画像）を先読み：ページのメイン画像に合わせる -->
+  <link rel="preload" as="image" href="assets/images/hero.webp" imagesrcset="assets/images/hero-600.webp 600w, assets/images/hero-800.webp 800w, assets/images/hero.webp 1000w" imagesizes="(min-width: 1280px) 775px, (min-width: 1024px) 56vw, 100vw" fetchpriority="high">
+
+  <!-- ===== [共通] 全ページ同じ ===== -->
+  <!-- 検索結果やAI検索で長めの抜粋・大きい画像プレビューを許可 -->
+  <!-- 【ポートフォリオ公開中】架空の店舗が実在の店として検索結果・AIの回答に載らないよう、検索対象から除外している。
+       実案件で公開するときは、下の行を削除し、その下のコメントアウトを外す -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"> -->
+  <meta name="author" content="BODY RESET STUDIO">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="format-detection" content="telephone=no">
+  <!-- ファビコン類（index.html と同じ階層に配置） -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- AI向けのサイト要約（サイト直下の llms.txt） -->
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://warm-bunny-597429.netlify.app/llms.txt">
+  <!-- アクセス解析：Googleタグマネージャー等を使う場合はここに設置（ID取得後にコメントを外す）
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <!-- ===== [ページ固有] SNS共有時の表示（OGP） ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BODY RESET STUDIO">
+  <meta property="og:title" content="BODY RESET STUDIO｜ピラティス×整体で、姿勢から整える">
+  <meta property="og:description" content="整えて、動かして、続く体へ。健やかな姿勢を目指す、ピラティス×整体サロン。初回体験受付中。">
+  <meta property="og:url" content="https://warm-bunny-597429.netlify.app/">
+  <meta property="og:image" content="https://warm-bunny-597429.netlify.app/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="自然光の入るスタジオで、リフォーマーのストラップを持ち腕を前に伸ばす女性">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BODY RESET STUDIO｜ピラティス×整体で、姿勢から整える">
+  <meta name="twitter:description" content="健やかな姿勢を目指す、ピラティス×整体サロン。初回体験 3,980円（税込）。">
+  <meta name="twitter:image" content="https://warm-bunny-597429.netlify.app/assets/images/ogp.jpg">
+
+  <!--
+    ============================================================
+    構造化データ（JSON-LD）
+    ・値はページ上の表示内容と必ず一致させること
+    ・"@id" はサイト全体で共通の「名札」。ページを増やしても変えないこと
+    ============================================================
+  -->
+
+  <!-- [共通] 全ページの <head> に同じものを入れる：サイト・店舗・トレーナー -->
+  <script type="application/ld+json" id="ld-common">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://warm-bunny-597429.netlify.app/#website",
+        "url": "https://warm-bunny-597429.netlify.app/",
+        "name": "BODY RESET STUDIO",
+        "inLanguage": "ja",
+        "publisher": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        }
+      },
+      {
+        "@type": [
+          "HealthAndBeautyBusiness",
+          "ExerciseGym"
+        ],
+        "@id": "https://warm-bunny-597429.netlify.app/#business",
+        "name": "BODY RESET STUDIO",
+        "alternateName": "ボディリセットスタジオ",
+        "description": "表参道駅から徒歩5分、東京都渋谷区にある女性専用のピラティス×整体サロン。1回のセッションでピラティスと整体を組み合わせ、姿勢分析にもとづいて肩こり・腰痛・猫背などの不調の根本的な原因にアプローチし、健やかな姿勢を目指す。",
+        "url": "https://warm-bunny-597429.netlify.app/",
+        "logo": "https://warm-bunny-597429.netlify.app/apple-touch-icon.png",
+        "image": [
+          "https://warm-bunny-597429.netlify.app/assets/images/hero.webp",
+          "https://warm-bunny-597429.netlify.app/assets/images/reason-studio.webp"
+        ],
+        "telephone": "+81-3-0000-1234",
+        "priceRange": "¥3,980〜¥57,200",
+        "currenciesAccepted": "JPY",
+        "paymentAccepted": "現金, クレジットカード, 電子マネー",
+        "address": {
+          "@type": "PostalAddress",
+          "postalCode": "150-0000",
+          "addressCountry": "JP",
+          "addressRegion": "東京都",
+          "addressLocality": "渋谷区",
+          "streetAddress": "〇〇1-2-3 サンプルビル2F"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "21:00"
+          }
+        ],
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "姿勢や肩こり・腰痛に悩む30〜40代の働く女性",
+          "suggestedGender": "female"
+        },
+        "knowsAbout": [
+          "ピラティス",
+          "マシンピラティス",
+          "整体",
+          "姿勢改善",
+          "肩こり",
+          "腰痛",
+          "猫背",
+          "骨盤ケア",
+          "産後ケア"
+        ],
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "完全個室",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "女性専用",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "ウェア・タオル無料レンタル",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "パウダールーム",
+            "value": true
+          }
+        ],
+        "employee": {
+          "@id": "https://warm-bunny-597429.netlify.app/#trainer"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "料金プラン",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "初回体験コース（約90分）",
+              "price": "3980",
+              "priceCurrency": "JPY",
+              "description": "カウンセリング・姿勢分析・整体＋ピラティス",
+              "itemOffered": {
+                "@id": "https://warm-bunny-597429.netlify.app/#program-reset"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "月2回コース",
+              "price": "17600",
+              "priceCurrency": "JPY",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "17600",
+                "priceCurrency": "JPY",
+                "unitText": "月"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "月4回コース",
+              "price": "30800",
+              "priceCurrency": "JPY",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "30800",
+                "priceCurrency": "JPY",
+                "unitText": "月"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "月8回コース",
+              "price": "57200",
+              "priceCurrency": "JPY",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "57200",
+                "priceCurrency": "JPY",
+                "unitText": "月"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "回数券（5回）",
+              "price": "44000",
+              "priceCurrency": "JPY",
+              "description": "5回分の回数券"
+            }
+          ]
+        },
+        "email": "info@example.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "予約・お問い合わせ",
+          "telephone": "+81-3-0000-1234",
+          "email": "info@example.com",
+          "availableLanguage": "ja",
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        },
+        "areaServed": [
+          "表参道",
+          "原宿",
+          "渋谷",
+          "青山"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://warm-bunny-597429.netlify.app/#trainer",
+        "name": "佐藤 美咲",
+        "jobTitle": "代表 / ピラティスインストラクター・ボディケアセラピスト",
+        "worksFor": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "国際ピラティス指導者資格（マット・マシン）"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "ボディケアセラピスト認定資格"
+          }
+        ],
+        "knowsAbout": [
+          "ピラティス",
+          "整体",
+          "姿勢分析",
+          "産後ケア"
+        ],
+        "image": "https://warm-bunny-597429.netlify.app/assets/images/trainer.webp"
+      }
+    ]
+  }
+  </script>
+
+  <!-- [このページ固有] ページごとに作り替える：ページ情報・サービス・FAQ
+       ※ 下層ページに移す場合は WebPage の url/@id をそのページのURLにし、BreadcrumbList を追加 -->
+  <script type="application/ld+json" id="ld-page">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://warm-bunny-597429.netlify.app/#webpage",
+        "url": "https://warm-bunny-597429.netlify.app/",
+        "name": "BODY RESET STUDIO｜姿勢から体を整えるピラティス×整体サロン",
+        "description": "表参道駅から徒歩5分。ピラティスと整体を組み合わせ、肩こり・腰痛などの不調の根本的な原因にアプローチし、健やかな姿勢を目指す女性専用サロン。初回体験3,980円（税込）。",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://warm-bunny-597429.netlify.app/#website"
+        },
+        "about": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        },
+        "primaryImageOfPage": "https://warm-bunny-597429.netlify.app/assets/images/hero.webp",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-07",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [
+            "#summary-text",
+            "#faq"
+          ]
+        },
+        "mainEntity": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://warm-bunny-597429.netlify.app/#program-reset",
+        "name": "整体＋ピラティス（RESET PROGRAM）",
+        "serviceType": "整体とピラティスの複合セッション",
+        "description": "前半は整体で体の土台を整え、後半はマシンピラティスで正しい動きを定着させる60分のセッション。",
+        "provider": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://warm-bunny-597429.netlify.app/#program-machine",
+        "name": "パーソナルピラティス（MACHINE PILATES）",
+        "serviceType": "マシンピラティス",
+        "description": "リフォーマーなどの専用マシンでインナーマッスルを使えるようにする50分のパーソナルセッション。",
+        "provider": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://warm-bunny-597429.netlify.app/#program-pelvic",
+        "name": "骨盤・産後ケア整体（PELVIC CARE）",
+        "serviceType": "骨盤ケア整体",
+        "description": "骨盤まわりのバランスを整え、下半身の重だるさや反り腰をケアする45分の施術。",
+        "provider": {
+          "@id": "https://warm-bunny-597429.netlify.app/#business"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://warm-bunny-597429.netlify.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ピラティスと整体を組み合わせると、何が違うのですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "整体だけでは「ほぐれても元に戻りやすい」、ピラティスだけでは「固まった部分がうまく動かない」ということが起こりがちです。整体で関節や筋肉の動きを整えてからピラティスで正しい使い方を練習することで、整った状態を自分の筋肉で保てるようになり、その状態を維持しやすくなります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "マッサージやリラクゼーションとの違いは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "マッサージは筋肉の疲れをその場でほぐすことが中心です。当サロンでは姿勢分析で不調の原因を確認し、整体で体を整えたうえでピラティスで動き方まで見直すため、受け身のケアで終わらず、日常の姿勢そのものを変えていくことを目指します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "運動経験がなく、体も硬いのですが大丈夫ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、ご安心ください。お客様の多くが運動経験ゼロからのスタートです。整体で体をほぐしてから行うので、体が硬い方でも無理なく取り組めます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "体験の当日に、入会の勧誘はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "無理な勧誘は一切いたしません。ご希望の方にのみプランをご案内しますので、まずはお体の状態を知る機会として、気軽にご利用ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どのくらいの頻度で通えば効果を感じられますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "個人差はありますが、週1回を目安に2〜3か月続けることで、多くの方が姿勢や体の軽さの変化を実感されています。ライフスタイルに合わせて無理のないペースをご提案します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "持ち物や服装は何が必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ウェア・タオル・お水は無料でご用意しています。お仕事帰りでも手ぶらでお越しいただけます。パウダールームも完備しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "産後や持病がある場合でも受けられますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "産後は2か月以降からご利用いただけます。持病や通院中の症状がある方は、事前に主治医へご相談のうえ、カウンセリング時にお知らせください。状態に合わせて内容を調整いたします。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "予約の変更やキャンセルはできますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "前日の20時までであれば、Webまたはお電話から無料で変更・キャンセルが可能です。急なお仕事の予定にも柔軟に対応しています。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fonts:start（tools/subset-fonts.js が自動で書き換える範囲） -->
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%97%E2%80%94%E2%80%BB%E2%86%90%E2%86%92%E3%80%81%E3%80%82%E3%80%87%E3%80%8C%E3%80%8D%E3%80%8E%E3%80%8F%E3%80%92%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%90%E3%81%91%E3%81%92%E3%81%93%E3%81%94%E3%81%95%E3%81%96%E3%81%97%E3%81%98%E3%81%99%E3%81%9A%E3%81%9B%E3%81%9C%E3%81%9D%E3%81%9E%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A5%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AD%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B2%E3%81%B3%E3%81%B5%E3%81%B6%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BC%E3%81%BE%E3%81%BF%E3%82%80%E3%82%81%E3%82%82%E3%82%84%E3%82%86%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8D%E3%82%8F%E3%82%92%E3%82%93%E3%82%A1%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%A8%E3%82%A9%E3%82%AA%E3%82%AB%E3%82%AC%E3%82%AD%E3%82%AF%E3%82%B0%E3%82%B1%E3%82%B3%E3%82%B4%E3%82%B5%E3%82%B6%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BA%E3%82%BB%E3%82%BC%E3%82%BD%E3%82%BF%E3%83%80%E3%83%81%E3%83%83%E3%83%84%E3%83%86%E3%83%87%E3%83%88%E3%83%89%E3%83%8A%E3%83%8B%E3%83%8D%E3%83%8F%E3%83%90%E3%83%91%E3%83%93%E3%83%94%E3%83%95%E3%83%96%E3%83%97%E3%83%98%E3%83%99%E3%83%9A%E3%83%9B%E3%83%9C%E3%83%9D%E3%83%9E%E3%83%9F%E3%83%A0%E3%83%A1%E3%83%A3%E3%83%A5%E3%83%A7%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%AF%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%81%E4%B8%87%E4%B8%88%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%96%E4%B8%AD%E4%B8%B8%E4%B8%BB%E4%BA%86%E4%BA%88%E4%BA%8B%E4%BA%8C%E4%BA%AC%E4%BA%BA%E4%BB%8A%E4%BB%8B%E4%BB%95%E4%BB%96%E4%BB%98%E4%BB%A3%E4%BB%A4%E4%BB%A5%E4%BB%B6%E4%BB%BB%E4%BC%81%E4%BC%91%E4%BC%9A%E4%BC%9D%E4%BC%BA%E4%BD%8D%E4%BD%8F%E4%BD%93%E4%BD%95%E4%BD%99%E4%BD%9C%E4%BD%BF%E4%BE%8B%E4%BE%9B%E4%BE%9D%E4%BE%A1%E4%BF%82%E4%BF%9D%E4%BF%A1%E5%80%8B%E5%80%8D%E5%80%92%E5%80%A4%E5%81%9C%E5%81%A5%E5%82%99%E5%83%8D%E5%83%8F%E5%84%AA%E5%85%83%E5%85%88%E5%85%89%E5%85%A5%E5%85%A8%E5%85%AC%E5%85%B1%E5%85%B7%E5%85%B8%E5%86%85%E5%86%86%E5%86%99%E5%87%A6%E5%87%BA%E5%88%86%E5%88%87%E5%88%97%E5%88%9D%E5%88%A4%E5%88%A5%E5%88%A9%E5%88%B6%E5%88%B8%E5%88%BB%E5%89%8A%E5%89%8D%E5%89%B2%E5%8A%9B%E5%8A%A0%E5%8A%AA%E5%8A%B9%E5%8B%95%E5%8B%99%E5%8B%A2%E5%8B%A4%E5%8B%A7%E5%8C%96%E5%8C%BA%E5%8C%BB%E5%8C%BF%E5%8D%8A%E5%8D%98%E5%8D%B0%E5%8E%9F%E5%8F%82%E5%8F%8B%E5%8F%8D%E5%8F%8E%E5%8F%96%E5%8F%97%E5%8F%A3%E5%8F%AF%E5%8F%B0%E5%8F%B7%E5%90%84%E5%90%88%E5%90%8C%E5%90%8D%E5%90%91%E5%90%AB%E5%90%B8%E5%91%8A%E5%91%BC%E5%92%8C%E5%93%81%E5%93%A1%E5%95%8F%E5%96%84%E5%96%B6%E5%9B%9E%E5%9B%A0%E5%9B%A3%E5%9B%B2%E5%9B%B3%E5%9B%BA%E5%9B%BD%E5%9C%9F%E5%9C%A8%E5%9C%B0%E5%9E%8B%E5%9F%9F%E5%9F%BA%E5%A0%B1%E5%A0%B4%E5%A2%83%E5%A3%81%E5%A3%B0%E5%A3%B2%E5%A4%89%E5%A4%95%E5%A4%96%E5%A4%9A%E5%A4%A7%E5%A4%AB%E5%A4%B1%E5%A5%B3%E5%A7%8B%E5%A7%BF%E5%AC%89%E5%AD%90%E5%AD%97%E5%AD%A6%E5%AE%85%E5%AE%89%E5%AE%8C%E5%AE%9A%E5%AE%9F%E5%AE%A2%E5%AE%A4%E5%AE%B6%E5%AE%B9%E5%AF%84%E5%AF%A7%E5%AF%BE%E5%B0%82%E5%B0%86%E5%B0%8E%E5%B0%8F%E5%B0%91%E5%B1%88%E5%B1%8A%E5%B1%9E%E5%B7%A5%E5%B7%AE%E5%B7%BB%E5%B8%8C%E5%B8%AB%E5%B8%AF%E5%B8%B0%E5%B8%B8%E5%B9%85%E5%B9%B4%E5%BA%83%E5%BA%97%E5%BA%A6%E5%BB%B6%E5%BC%8F%E5%BD%93%E5%BD%A2%E5%BD%B1%E5%BE%85%E5%BE%8C%E5%BE%92%E5%BE%97%E5%BE%A1%E5%BE%B4%E5%BF%83%E5%BF%85%E5%BF%99%E5%BF%9C%E6%80%96%E6%80%9D%E6%80%A5%E6%80%A7%E6%82%A9%E6%83%85%E6%83%B3%E6%84%8F%E6%84%9F%E6%85%8B%E6%85%A2%E6%85%A3%E6%88%90%E6%88%BB%E6%89%80%E6%89%8B%E6%89%93%E6%89%95%E6%89%B1%E6%8A%80%E6%8A%9C%E6%8A%9E%E6%8A%B1%E6%8B%85%E6%8B%A0%E6%8C%81%E6%8C%87%E6%8C%AF%E6%8E%A1%E6%8E%AA%E6%8F%8F%E6%8F%90%E6%8F%9B%E6%90%BA%E6%91%98%E6%92%AE%E6%93%8D%E6%94%AF%E6%94%B9%E6%95%99%E6%95%B0%E6%95%B4%E6%96%87%E6%96%99%E6%96%AD%E6%96%B0%E6%96%B9%E6%96%BD%E6%97%A5%E6%98%8E%E6%98%A0%E6%99%82%E6%99%AF%E6%9B%B4%E6%9B%B8%E6%9B%BF%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%8D%E6%9C%9B%E6%9C%9D%E6%9C%9F%E6%9C%A8%E6%9C%AA%E6%9C%AB%E6%9C%AC%E6%9D%90%E6%9D%9F%E6%9D%A5%E6%9D%B1%E6%9E%90%E6%9E%9C%E6%9E%A0%E6%9E%B6%E6%9F%84%E6%9F%94%E6%A0%B9%E6%A0%BC%E6%A1%88%E6%A4%9C%E6%A5%AD%E6%A5%BD%E6%A7%8B%E6%A7%98%E6%A8%99%E6%A8%AA%E6%A9%9F%E6%AC%84%E6%AC%A1%E6%AD%A2%E6%AD%A3%E6%AD%A9%E6%AD%B3%E6%AD%B4%E6%AE%8B%E6%AF%8E%E6%AF%94%E6%B0%97%E6%B0%B4%E6%B1%82%E6%B1%BA%E6%B2%BB%E6%B3%81%E6%B3%95%E6%B3%A8%E6%B4%BB%E6%B4%BE%E6%B5%81%E6%B5%85%E6%B6%88%E6%B7%BB%E6%B8%85%E6%B8%88%E6%B8%8B%E6%B8%9B%E6%B8%AC%E6%BA%80%E6%BA%96%E6%BB%85%E6%BC%8F%E6%BD%94%E7%81%AB%E7%82%B9%E7%84%A1%E7%84%B6%E7%89%A9%E7%89%B9%E7%8A%B6%E7%8C%AB%E7%8D%B2%E7%8F%BE%E7%90%86%E7%92%B0%E7%94%9F%E7%94%A3%E7%94%A8%E7%94%B1%E7%94%BB%E7%95%8C%E7%95%AA%E7%96%91%E7%96%B2%E7%97%85%E7%97%87%E7%97%9B%E7%99%82%E7%99%BD%E7%99%BE%E7%9A%84%E7%9B%A4%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%9C%9F%E7%9D%80%E7%9F%A5%E7%9F%AD%E7%A1%AC%E7%A2%BA%E7%A4%BA%E7%A4%BE%E7%A7%81%E7%A7%92%E7%A7%BB%E7%A8%8B%E7%A8%8E%E7%A8%AE%E7%A9%8D%E7%A9%BA%E7%AA%93%E7%AA%AE%E7%AB%8B%E7%AB%A0%E7%AB%AF%E7%AC%AC%E7%AD%89%E7%AD%8B%E7%AD%94%E7%AE%87%E7%AE%A1%E7%AF%80%E7%AF%84%E7%B0%A1%E7%B4%84%E7%B4%8D%E7%B4%A2%E7%B4%B0%E7%B4%B9%E7%B5%82%E7%B5%84%E7%B5%8C%E7%B5%90%E7%B5%A1%E7%B5%B1%E7%B6%9A%E7%B6%AD%E7%B7%92%E7%B7%B4%E7%B9%B0%E7%BD%AE%E7%BE%8E%E7%BF%92%E8%80%83%E8%80%85%E8%81%B7%E8%82%89%E8%82%A2%E8%82%A9%E8%82%B2%E8%83%8C%E8%83%BD%E8%84%B1%E8%85%B0%E8%87%AA%E8%87%B4%E8%88%97%E8%89%AF%E8%89%B2%E8%8B%A6%E8%8B%B1%E8%90%BD%E8%91%89%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A3%85%E8%A3%8F%E8%A4%87%E8%A6%81%E8%A6%8B%E8%A6%96%E8%A7%A3%E8%A8%80%E8%A8%82%E8%A8%88%E8%A8%8E%E8%A8%98%E8%A8%AD%E8%A8%BA%E8%A8%BC%E8%A9%B1%E8%A9%B3%E8%AA%8D%E8%AA%98%E8%AA%9E%E8%AA%A4%E8%AA%AC%E8%AA%AD%E8%AA%B2%E8%AA%BF%E8%AB%87%E8%AB%8B%E8%AB%A6%E8%AC%9B%E8%AD%98%E8%AD%B7%E8%B0%B7%E8%B1%A1%E8%B2%A9%E8%B2%AC%E8%B2%B8%E8%B2%BB%E8%B3%87%E8%B3%AA%E8%B5%A4%E8%B5%B7%E8%B6%8A%E8%B6%B3%E8%B8%8F%E8%BA%AB%E8%BB%9F%E8%BB%BD%E8%BC%89%E8%BE%BA%E8%BE%BC%E8%BF%91%E8%BF%94%E8%BF%B0%E8%BF%B7%E8%BF%BD%E9%80%81%E9%80%86%E9%80%8F%E9%80%9A%E9%80%9F%E9%80%A0%E9%80%A3%E9%80%B1%E9%80%B2%E9%81%8B%E9%81%8E%E9%81%93%E9%81%95%E9%81%A9%E9%81%B8%E9%81%BF%E9%82%AA%E9%83%A8%E9%83%BD%E9%85%8D%E9%87%8D%E9%87%8E%E9%87%8F%E9%87%91%E9%87%9D%E9%8C%B2%E9%8D%9B%E9%8F%A1%E9%95%B7%E9%96%89%E9%96%8B%E9%96%93%E9%96%A2%E9%98%B2%E9%99%8D%E9%99%90%E9%99%A2%E9%99%A4%E9%9A%9B%E9%9B%86%E9%9B%A2%E9%9B%BB%E9%9D%A2%E9%A0%85%E9%A0%86%E9%A0%88%E9%A0%BB%E9%A0%BC%E9%A1%8C%E9%A1%9E%E9%A6%96%E9%A7%85%E9%A8%93%E9%AA%A8%E9%AB%98%E9%AD%85%E9%AD%94%E9%BB%92%E9%BD%A2%EF%BC%88%EF%BC%89%EF%BC%8B%EF%BC%8F%EF%BC%9A%EF%BC%9F" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%97%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%E3%81%94%E3%81%96%E3%81%97%E3%81%99%E3%81%9A%E3%81%9B%E3%81%9D%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A5%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B6%E3%81%B8%E3%81%BB%E3%81%BE%E3%81%BF%E3%82%80%E3%82%82%E3%82%84%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A9%E3%82%AF%E3%82%B0%E3%82%B1%E3%82%B3%E3%82%B5%E3%82%B7%E3%82%B9%E3%82%BB%E3%82%BD%E3%83%83%E3%83%84%E3%83%86%E3%83%87%E3%83%88%E3%83%8A%E3%83%90%E3%83%91%E3%83%93%E3%83%94%E3%83%95%E3%83%97%E3%83%9D%E3%83%A0%E3%83%A5%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%AF%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%89%E4%B8%8D%E4%B8%AD%E4%BA%88%E4%BA%BA%E4%BB%8B%E4%BC%81%E4%BD%90%E4%BD%93%E4%BD%99%E4%BD%9C%E4%BD%BF%E4%BE%8B%E4%BE%9B%E5%80%8B%E5%82%99%E5%85%A8%E5%85%B7%E5%86%99%E5%88%86%E5%88%9D%E5%88%A4%E5%88%A9%E5%88%B6%E5%89%8A%E5%8B%95%E5%8B%99%E5%8B%A2%E5%8B%A4%E5%8F%96%E5%8F%A3%E5%90%88%E5%90%91%E5%92%B2%E5%95%8F%E5%9B%9E%E5%A0%B1%E5%A2%83%E5%A3%B0%E5%A4%96%E5%A4%9A%E5%A5%B3%E5%A7%8B%E5%A7%BF%E5%AD%97%E5%AE%89%E5%AE%9F%E5%AE%A2%E5%BA%97%E5%BA%A6%E5%BE%8C%E5%BE%97%E5%BF%83%E5%BF%99%E6%80%A7%E6%82%A9%E6%83%85%E6%8B%A0%E6%8C%81%E6%8C%87%E6%8F%90%E6%91%98%E6%95%B4%E6%96%87%E6%96%99%E6%96%AD%E6%96%B9%E6%99%82%E6%9C%88%E6%9E%90%E6%A0%B9%E6%A4%9C%E6%A5%AD%E6%A7%98%E6%AD%A3%E6%AD%B3%E6%B0%97%E6%B1%82%E6%B5%81%E7%90%86%E7%92%B0%E7%94%9F%E7%94%A3%E7%94%A8%E7%94%B1%E7%95%AA%E7%99%BD%E7%9A%84%E7%9B%A4%E7%9B%AE%E7%9B%B4%E7%9C%9F%E7%A4%BA%E7%AA%93%E7%AC%AC%E7%AE%A1%E7%B4%84%E7%B4%A2%E7%B4%B9%E7%B6%9A%E7%BE%8E%E8%80%83%E8%80%85%E8%87%AA%E8%88%97%E8%89%B2%E8%91%89%E8%97%A4%E8%A1%A8%E8%A6%8B%E8%A7%A3%E8%A8%80%E8%A8%82%E8%AA%A4%E8%AA%AD%E8%AA%B0%E8%AA%BF%E8%AB%8B%E8%B3%AA%E8%BF%B7%E9%80%81%E9%80%9F%E9%81%8B%E9%81%B8%E9%87%91%E9%96%8B%E9%96%93%E9%99%A4%E9%9A%9B%E9%A0%86%E9%A8%93%E9%AA%A8%EF%BC%8B%EF%BC%9F" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C3%97%E2%80%94" rel="stylesheet">
+  <!-- fonts:end -->
+
+  <!-- [共通] スタイル・スクリプト
+       ※ サーバーに置いたら "/assets/css/style.css" のように先頭に / を付けた絶対パスにすると、
+         下層ページ（/trial/ など）からも同じファイルを読み込めます -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ===================== [共通] 1. Header ===================== -->
+  <!-- 組み込み時：ロゴのリンクは "/"（トップ）に、ナビの "#about" 等はサイトの各ページURL（例 "/program/"）に置き換える。
+       LP内だけで使うページ内リンクは、このページの本文中に残す。 -->
+  <header class="site-header">
+    <div class="container container--wide site-header__inner">
+      <a href="#top" class="logo" aria-label="BODY RESET STUDIO トップへ">
+        <span class="logo__main">BODY RESET</span>
+        <span class="logo__sub">STUDIO — PILATES &amp; BODYCARE</span>
+      </a>
+
+      <nav class="gnav" aria-label="メインナビゲーション">
+        <a href="#about" class="gnav__link">選ばれる理由</a>
+        <a href="#program" class="gnav__link">プログラム</a>
+        <a href="#voice" class="gnav__link">お客様の声</a>
+        <a href="#price" class="gnav__link">料金</a>
+        <a href="#faq" class="gnav__link">よくある質問</a>
+        <a href="#access" class="gnav__link">アクセス</a>
+        <a href="#reserve" class="btn btn--primary btn--sm">
+          体験予約
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+
+      <button type="button" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileNav">
+        <span class="menu-btn__line"></span>
+        <span class="menu-btn__line"></span>
+      </button>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <nav aria-label="モバイルナビゲーション">
+        <ul class="mobile-nav__list">
+          <li><a href="#about">選ばれる理由</a></li>
+          <li><a href="#program">プログラム</a></li>
+          <li><a href="#voice">お客様の声</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#reserve" class="btn btn--primary btn--lg">体験を予約する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== 2. First View ===================== -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__visual">
+          <div class="hero__frame ph">
+            <img class="hero__img img-cover" src="assets/images/hero.webp" srcset="assets/images/hero-600.webp 600w, assets/images/hero-800.webp 800w, assets/images/hero.webp 1000w" sizes="(min-width: 1280px) 775px, (min-width: 1024px) 56vw, 100vw" alt="自然光が差し込むスタジオで、リフォーマーに手をついて胸を開き、姿勢を整える女性" width="1000" height="1200" fetchpriority="high">
+          </div>
+          <p class="hero__vertical" aria-hidden="true">RESET YOUR POSTURE, RESTORE YOUR DAYS</p>
+        </div>
+
+        <div class="hero__body">
+          <p class="hero__eyebrow reveal">Pilates × Body Care</p>
+          <h1 class="hero__title reveal delay-1">その不調、<br>姿勢から<br>ほどいていく。</h1>
+          <ul class="hero__points reveal delay-1" aria-label="BODY RESET STUDIOの特徴">
+            <li class="hero__point">1回で整体と<br>ピラティス</li>
+            <li class="hero__point">女性専用<br>完全個室</li>
+            <li class="hero__point">表参道駅<br>徒歩5分</li>
+          </ul>
+          <p class="hero__lead reveal delay-2">
+            整体で、固まった体をリセット。<br>
+            ピラティスで、正しく動ける体へ。<br>
+            忙しい毎日を支える体づくりを、<br>一緒に始めませんか。
+          </p>
+          <div class="hero__cta reveal delay-3">
+            <a href="#reserve" class="btn btn--primary btn--shadow">
+              初回体験を予約する
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="hero__price">初回体験 <strong>3,980</strong>円（税込）<br>カウンセリング＋整体＋ピラティス</p>
+          </div>
+          <p class="hero__assure reveal delay-3"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>予約は1分で完了　<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>無理な勧誘はありません</p>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="scroll-indicator__line"></span>
+      </div>
+    </section>
+
+    <!-- ===================== Summary（AI・検索エンジンが引用しやすい要約） ===================== -->
+    <section class="summary" aria-labelledby="summary-title">
+      <div class="container container--narrow reveal">
+        <h2 id="summary-title" class="eyebrow eyebrow--heading">ABOUT BODY RESET STUDIO</h2>
+        <p id="summary-text" class="summary__text">
+          <strong>BODY RESET STUDIO（ボディリセットスタジオ）</strong>は、東京都渋谷区（表参道駅から徒歩5分）にある<strong>女性専用のピラティス×整体サロン</strong>です。
+          1回のセッションで整体とマシンピラティスを組み合わせ、姿勢分析にもとづいて肩こり・腰痛・猫背などの不調の根本的な原因にアプローチし、健やかな姿勢を目指します。
+          全室完全個室で、毎日21時まで営業（最終受付20時）。初回体験は<strong>3,980円（税込・約90分）</strong>です。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Worries ===================== -->
+    <section class="section section--sand">
+      <div class="container container--mid">
+        <div class="section-head reveal">
+          <p class="eyebrow">WORRIES</p>
+          <h2 class="section-title">こんなお悩み、<br class="sp-only">ありませんか？</h2>
+        </div>
+
+        <ul class="worry-list section-body">
+          <li class="worry-item reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>デスクワークで、夕方になると肩と首がずっしり重い</li>
+          <li class="worry-item reveal delay-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>マッサージに行っても、数日でまた元に戻ってしまう</li>
+          <li class="worry-item reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ふと鏡や写真に映った、自分の猫背が気になる</li>
+          <li class="worry-item reveal delay-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>朝起きたときから、腰に違和感がある</li>
+          <li class="worry-item reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>運動したい気持ちはあるけれど、何から始めればいいかわからない</li>
+          <li class="worry-item reveal delay-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>産後や年齢とともに、体型や疲れやすさの変化を感じる</li>
+        </ul>
+
+        <div class="worries__message reveal">
+          <div class="worries__line"></div>
+          <p class="worries__catch">その不調の多くは、<br class="sp-only"><em>「姿勢のクセ」</em>から<br class="sp-only">始まっています。</p>
+          <p class="worries__text">
+            長時間の同じ姿勢や、無意識の体の使い方。その積み重ねが筋肉のこわばりや骨格のゆがみとなって、肩こりや腰痛として表れます。ほぐすだけでも、鍛えるだけでもなく、<br class="pc-only">「整えて、正しく動かす」こと。それが、整った状態を保ちやすい体への近道だと、私たちは考えています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Reasons ===================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">REASONS</p>
+          <h2 class="section-title">BODY RESET STUDIOが<br class="sp-only">選ばれる3つの理由</h2>
+        </div>
+
+        <div class="reason-list section-body">
+          <article class="reason">
+            <div class="reason__img img-zoom ph reveal">
+              <img class="img-cover" src="assets/images/reason-bodycare.webp" srcset="assets/images/reason-bodycare-480.webp 480w, assets/images/reason-bodycare-800.webp 800w, assets/images/reason-bodycare.webp 1200w" sizes="(min-width: 1280px) 544px, (min-width: 768px) 42vw, 100vw" alt="施術台に横になったお客様の肩甲骨まわりを、トレーナーがやさしく整える整体の様子" loading="lazy" decoding="async" width="1200" height="900">
+            </div>
+            <div class="reveal delay-1">
+              <p class="reason__num" aria-hidden="true">01</p>
+              <h3 class="reason__title">整体×ピラティスの<br>ワンストップケア</h3>
+              <p class="reason__text">まず整体で、こわばった筋肉や関節の動きをやさしくリセット。体が動きやすくなった状態でピラティスを行うから、正しい使い方が自然と身につきます。「ほぐす」と「整える」を1回のセッションで完結できるのが、当サロンの最大の特徴です。</p>
+            </div>
+          </article>
+
+          <article class="reason reason--reverse">
+            <div class="reason__img img-zoom ph reveal">
+              <img class="img-cover" src="assets/images/reason-posture.webp" srcset="assets/images/reason-posture-480.webp 480w, assets/images/reason-posture-800.webp 800w, assets/images/reason-posture.webp 1200w" sizes="(min-width: 1280px) 544px, (min-width: 768px) 42vw, 100vw" alt="タブレットで姿勢分析の写真を見せながら、トレーナーがお客様に体の状態を説明するカウンセリングの様子" loading="lazy" decoding="async" width="1200" height="900">
+            </div>
+            <div class="reveal delay-1">
+              <p class="reason__num" aria-hidden="true">02</p>
+              <h3 class="reason__title">姿勢分析にもとづく<br>あなただけのプログラム</h3>
+              <p class="reason__text">初回は丁寧なカウンセリングと姿勢分析から。お悩みの原因がどこにあるのかを一緒に確認し、生活スタイルや目標に合わせてプログラムを組み立てます。体の変化は写真で記録し、毎回の小さな前進を実感していただけます。</p>
+            </div>
+          </article>
+
+          <article class="reason">
+            <div class="reason__img img-zoom ph reveal">
+              <img class="img-cover" src="assets/images/reason-studio.webp" srcset="assets/images/reason-studio-480.webp 480w, assets/images/reason-studio-800.webp 800w, assets/images/reason-studio.webp 1200w" sizes="(min-width: 1280px) 544px, (min-width: 768px) 42vw, 100vw" alt="自然光が差し込む完全個室のスタジオ。木製のリフォーマー、タオル、観葉植物が置かれている" loading="lazy" decoding="async" width="1200" height="900">
+            </div>
+            <div class="reveal delay-1">
+              <p class="reason__num" aria-hidden="true">03</p>
+              <h3 class="reason__title">忙しい女性が<br>続けやすい環境</h3>
+              <p class="reason__text">全室完全個室の女性専用スタジオ。21時まで営業（最終受付20時）、表参道駅から徒歩5分なので仕事帰りにも立ち寄れます。ウェアやタオルは無料でお貸し出し。手ぶらで通える気軽さが、無理なく続けられる理由です。</p>
+              <ul class="tag-list">
+                <li class="tag">完全個室</li>
+                <li class="tag">21時まで営業</li>
+                <li class="tag">表参道駅 徒歩5分</li>
+                <li class="tag">手ぶらでOK</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Program ===================== -->
+    <section id="program" class="section section--forest">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">PROGRAM</p>
+          <h2 class="section-title">プログラム紹介</h2>
+          <p class="section-lead">目的やお体の状態に合わせて、3つのプログラムからお選びいただけます。</p>
+        </div>
+
+        <div class="program-grid section-body">
+          <article class="program-card reveal">
+            <div class="program-card__img img-zoom ph">
+              <img class="img-cover" src="assets/images/program-reset.webp" srcset="assets/images/program-reset-400.webp 400w, assets/images/program-reset-700.webp 700w, assets/images/program-reset.webp 1050w" sizes="(min-width: 1280px) 363px, (min-width: 1024px) 29vw, (min-width: 768px) 50vw, 100vw" alt="マットの上で上体を起こして背骨を伸ばす女性と、背中に手を添えて動きをサポートするインストラクター" loading="lazy" decoding="async" width="1050" height="700">
+            </div>
+            <div class="program-card__body">
+              <p class="program-card__en">RESET PROGRAM</p>
+              <h3 class="program-card__title">整体＋ピラティス</h3>
+              <p class="program-card__meta">60分 ／ はじめての方におすすめ</p>
+              <p class="program-card__text">前半は整体で体の土台を整え、後半はマシンピラティスで正しい動きを定着させます。肩こり・腰痛など慢性的な不調を、原因から見直したい方に。</p>
+            </div>
+          </article>
+
+          <article class="program-card reveal delay-1">
+            <div class="program-card__img img-zoom ph">
+              <img class="img-cover" src="assets/images/program-machine.webp" srcset="assets/images/program-machine-400.webp 400w, assets/images/program-machine-700.webp 700w, assets/images/program-machine.webp 1050w" sizes="(min-width: 1280px) 363px, (min-width: 1024px) 29vw, (min-width: 768px) 50vw, 100vw" alt="リフォーマーのフットバーに足をかけ、背すじを伸ばしてフットワークを行う女性" loading="lazy" decoding="async" width="1050" height="700">
+            </div>
+            <div class="program-card__body">
+              <p class="program-card__en">MACHINE PILATES</p>
+              <h3 class="program-card__title">パーソナルピラティス</h3>
+              <p class="program-card__meta">50分</p>
+              <p class="program-card__text">リフォーマーなどの専用マシンを使い、インナーマッスルをバランスよく使えるようにします。姿勢美やしなやかなボディラインを目指す方に。</p>
+            </div>
+          </article>
+
+          <article class="program-card reveal delay-2">
+            <div class="program-card__img img-zoom ph">
+              <img class="img-cover" src="assets/images/program-pelvic.webp" srcset="assets/images/program-pelvic-400.webp 400w, assets/images/program-pelvic-700.webp 700w, assets/images/program-pelvic.webp 1050w" sizes="(min-width: 1280px) 363px, (min-width: 1024px) 29vw, (min-width: 768px) 50vw, 100vw" alt="施術台にあお向けになったお客様の腰と骨盤まわりに手を添え、バランスを整える骨盤ケア整体の様子" loading="lazy" decoding="async" width="1050" height="700">
+            </div>
+            <div class="program-card__body">
+              <p class="program-card__en">PELVIC CARE</p>
+              <h3 class="program-card__title">骨盤・産後ケア整体</h3>
+              <p class="program-card__meta">45分</p>
+              <p class="program-card__text">骨盤まわりのバランスを整え、下半身の重だるさや反り腰をケアします。産後の体の変化が気になる方、運動前にまず体を整えたい方に。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="flow reveal">
+          <h3 class="flow__title">初回体験の流れ<span class="flow__total">約90分</span></h3>
+          <p class="flow__lead">当日なにをするのか、時間の目安とあわせてご紹介します。</p>
+          <ol class="flow__list">
+            <li class="flow__item">
+              <p class="flow__step">STEP 01<span class="flow__time">0〜15分</span></p>
+              <p class="flow__name">カウンセリング</p>
+              <p class="flow__desc">お悩みや生活習慣、運動経験を伺います。気になることは何でもお話しください。</p>
+            </li>
+            <li class="flow__item">
+              <p class="flow__step">STEP 02<span class="flow__time">15〜30分</span></p>
+              <p class="flow__name">姿勢分析</p>
+              <p class="flow__desc">正面・横からの写真と簡単な動きのチェックで、体のクセを一緒に確認します。</p>
+            </li>
+            <li class="flow__item">
+              <p class="flow__step">STEP 03<span class="flow__time">30〜80分</span></p>
+              <p class="flow__name">整体＋ピラティス</p>
+              <p class="flow__desc">整体で体をゆるめてから、マシンピラティスで体の使い方を練習します。</p>
+            </li>
+            <li class="flow__item">
+              <p class="flow__step">STEP 04<span class="flow__time">80〜90分</span></p>
+              <p class="flow__name">振り返り・ご提案</p>
+              <p class="flow__desc">分析の結果と、ご自宅でできるケアをお伝えします。プランのご案内はご希望の方にのみ。</p>
+            </li>
+          </ol>
+          <p class="flow__note">ウェア・タオル・お水は無料でご用意しています。お仕事帰りでも手ぶらでどうぞ。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. Voice ===================== -->
+    <section id="voice" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">VOICE</p>
+          <h2 class="section-title">お客様の声</h2>
+        </div>
+
+        <div class="voice-grid section-body">
+          <figure class="voice-card reveal">
+            <svg class="voice-card__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 2 11.6 2 16v8h8v-8H6c0-2.2 1.8-4 4-4V8zm16 0c-4.4 0-8 3.6-8 8v8h8v-8h-4c0-2.2 1.8-4 4-4V8z"/></svg>
+            <blockquote class="voice-card__text">「肩こりは体質だと諦めていました。カウンセリングで自分の巻き肩や呼吸の浅さに気づき、通い始めて2か月。夕方も以前より楽に過ごせるようになり、仕事にも集中しやすくなった気がします。」</blockquote>
+            <figcaption class="voice-card__profile">
+              <span class="voice-card__avatar voice-card__avatar--initial" aria-hidden="true">M.S</span>
+              <div>
+                <p class="voice-card__name">M.Sさん（38歳）</p>
+                <p class="voice-card__meta">IT企業勤務／ご利用2か月</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="voice-card reveal delay-1">
+            <svg class="voice-card__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 2 11.6 2 16v8h8v-8H6c0-2.2 1.8-4 4-4V8zm16 0c-4.4 0-8 3.6-8 8v8h8v-8h-4c0-2.2 1.8-4 4-4V8z"/></svg>
+            <blockquote class="voice-card__text">「産後から続いていた腰の違和感がきっかけで伺いました。運動は苦手でしたが、一つひとつの動きを丁寧に説明してもらえるので安心。子どもを抱っこするときの体の使い方まで意識できるようになりました。」</blockquote>
+            <figcaption class="voice-card__profile">
+              <span class="voice-card__avatar voice-card__avatar--initial voice-card__avatar--green" aria-hidden="true">A.K</span>
+              <div>
+                <p class="voice-card__name">A.Kさん（34歳）</p>
+                <p class="voice-card__meta">会社員・育休明け／ご利用4か月</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="voice-card reveal delay-2">
+            <svg class="voice-card__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 2 11.6 2 16v8h8v-8H6c0-2.2 1.8-4 4-4V8zm16 0c-4.4 0-8 3.6-8 8v8h8v-8h-4c0-2.2 1.8-4 4-4V8z"/></svg>
+            <blockquote class="voice-card__text">「マッサージに通っても戻ってしまう繰り返しから抜け出したくて。整えてから動かす流れが体に合っていたようで、友人から『姿勢がきれいになったね』と言われたのが何より嬉しかったです。」</blockquote>
+            <figcaption class="voice-card__profile">
+              <span class="voice-card__avatar voice-card__avatar--initial voice-card__avatar--sand" aria-hidden="true">Y.T</span>
+              <div>
+                <p class="voice-card__name">Y.Tさん（43歳）</p>
+                <p class="voice-card__meta">販売職／ご利用半年</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="note reveal">※ 個人の感想であり、効果を保証するものではありません。</p>
+      </div>
+    </section>
+
+    <!-- ===================== Trainer（専門性・信頼性：E-E-A-T） ===================== -->
+    <section id="trainer" class="section section--flush-top">
+      <div class="container container--mid trainer">
+        <div class="trainer__img img-zoom ph reveal">
+          <img class="img-cover" src="assets/images/trainer.webp" srcset="assets/images/trainer-400.webp 400w, assets/images/trainer.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 768px) 34vw, 100vw" alt="代表トレーナー 佐藤 美咲" loading="lazy" decoding="async" width="800" height="1000">
+        </div>
+        <div class="reveal delay-1">
+          <p class="eyebrow">TRAINER</p>
+          <h2 class="section-title">トレーナー紹介</h2>
+          <p class="trainer__role">代表 / ピラティスインストラクター・ボディケアセラピスト</p>
+          <p class="trainer__name">佐藤 美咲<span class="trainer__name-en">Misaki Sato</span></p>
+          <p class="trainer__text">整体院で延べ1万人以上の施術に携わるなかで、「整えても元に戻ってしまう」体に向き合い、ピラティスを学ぶ。自身もデスクワークによる慢性腰痛を経験したことから、働く女性が無理なく続けられるケアを届けたいと当スタジオを開業。</p>
+          <dl class="profile-list">
+            <dt>資格</dt>
+            <dd>国際ピラティス指導者資格（マット・マシン）／ボディケアセラピスト認定資格</dd>
+            <dt>経歴</dt>
+            <dd>整体院勤務 8年 → ピラティス指導 5年</dd>
+            <dt>得意分野</dt>
+            <dd>姿勢分析、デスクワークによる肩こり・腰痛、産後ケア</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. Price ===================== -->
+    <section id="price" class="section section--sand">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">PRICE</p>
+          <h2 class="section-title">料金プラン</h2>
+          <p class="price-lead"><strong>体験当日ご入会特典</strong>：入会金 11,000円が無料になります。</p>
+        </div>
+
+        <div class="trial-card reveal">
+          <span class="badge">初めての方限定</span>
+          <h3 class="trial-card__title">初回体験コース</h3>
+          <p class="trial-card__desc">カウンセリング・姿勢分析・整体＋ピラティス（約90分）</p>
+          <p class="trial-card__price">
+            <span class="price__num price__num--xl">3,980</span><span class="price__unit">円（税込）</span>
+          </p>
+          <a href="#reserve" class="btn btn--primary btn--lg">
+            体験を予約する
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="plan-grid">
+          <div class="plan-card reveal">
+            <p class="plan-card__en">LIGHT</p>
+            <h3 class="plan-card__title">月2回コース</h3>
+            <p class="plan-card__price"><span class="price__num">17,600</span><span class="price__unit">円／月</span></p>
+            <p class="plan-card__per">1回あたり 8,800円（税込）</p>
+            <div class="plan-card__divider"></div>
+            <ul class="plan-features">
+              <li>まずは無理なく始めたい方に</li>
+              <li>セルフケア動画つき</li>
+            </ul>
+          </div>
+
+          <div class="plan-card plan-card--featured reveal delay-1">
+            <span class="plan-card__ribbon">おすすめ</span>
+            <p class="plan-card__en">STANDARD</p>
+            <h3 class="plan-card__title">月4回コース</h3>
+            <p class="plan-card__price"><span class="price__num">30,800</span><span class="price__unit">円／月</span></p>
+            <p class="plan-card__per">1回あたり 7,700円（税込）</p>
+            <div class="plan-card__divider"></div>
+            <ul class="plan-features">
+              <li>姿勢の変化をしっかり実感したい方に</li>
+              <li>月1回の姿勢分析レポート</li>
+              <li>セルフケア動画つき</li>
+            </ul>
+          </div>
+
+          <div class="plan-card reveal delay-2">
+            <p class="plan-card__en">PREMIUM</p>
+            <h3 class="plan-card__title">月8回コース</h3>
+            <p class="plan-card__price"><span class="price__num">57,200</span><span class="price__unit">円／月</span></p>
+            <p class="plan-card__per">1回あたり 7,150円（税込）</p>
+            <div class="plan-card__divider"></div>
+            <ul class="plan-features">
+              <li>短期間で集中的に整えたい方に</li>
+              <li>姿勢分析レポート（毎回）</li>
+              <li>LINEでの日常相談つき</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note reveal">※ 表示価格はすべて税込です。回数券（5回 44,000円）もご用意しています。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 8. FAQ ===================== -->
+    <!-- 質問を変更したら、<head> 内 ld-page の FAQPage も同じ文章に更新すること -->
+    <section id="faq" class="section">
+      <div class="container container--narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">よくある質問</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>ピラティスと整体を組み合わせると、何が違うのですか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>整体だけでは「ほぐれても元に戻りやすい」、ピラティスだけでは「固まった部分がうまく動かない」ということが起こりがちです。整体で関節や筋肉の動きを整えてからピラティスで正しい使い方を練習することで、整った状態を自分の筋肉で保てるようになり、その状態を維持しやすくなります。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>マッサージやリラクゼーションとの違いは何ですか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>マッサージは筋肉の疲れをその場でほぐすことが中心です。当サロンでは姿勢分析で不調の原因を確認し、整体で体を整えたうえでピラティスで動き方まで見直すため、受け身のケアで終わらず、日常の姿勢そのものを変えていくことを目指します。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>運動経験がなく、体も硬いのですが大丈夫ですか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>はい、ご安心ください。お客様の多くが運動経験ゼロからのスタートです。整体で体をほぐしてから行うので、体が硬い方でも無理なく取り組めます。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>体験の当日に、入会の勧誘はありますか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>無理な勧誘は一切いたしません。ご希望の方にのみプランをご案内しますので、まずはお体の状態を知る機会として、気軽にご利用ください。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>どのくらいの頻度で通えば効果を感じられますか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>個人差はありますが、週1回を目安に2〜3か月続けることで、多くの方が姿勢や体の軽さの変化を実感されています。ライフスタイルに合わせて無理のないペースをご提案します。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>持ち物や服装は何が必要ですか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>ウェア・タオル・お水は無料でご用意しています。お仕事帰りでも手ぶらでお越しいただけます。パウダールームも完備しています。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>産後や持病がある場合でも受けられますか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>産後は2か月以降からご利用いただけます。持病や通院中の症状がある方は、事前に主治医へご相談のうえ、カウンセリング時にお知らせください。状態に合わせて内容を調整いたします。</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary class="faq-item__q"><span class="faq-item__q-text"><span class="faq-item__mark">Q.</span><span>予約の変更やキャンセルはできますか？</span></span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+            <div class="faq-item__a"><span class="faq-item__mark">A.</span><p>前日の20時までであれば、Webまたはお電話から無料で変更・キャンセルが可能です。急なお仕事の予定にも柔軟に対応しています。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Access（アクセス・店舗情報：AI・地図検索が参照する基本情報） ===================== -->
+    <!-- 店舗名・住所・電話番号は、フッター・構造化データ・Googleビジネスプロフィールと一字一句そろえる -->
+    <section id="access" class="section section--flush-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">ACCESS</p>
+          <h2 class="section-title">アクセス・店舗情報</h2>
+          <p class="section-lead">表参道駅から徒歩5分。お仕事帰りにも立ち寄りやすい立地です。</p>
+        </div>
+
+        <div class="access section-body">
+          <!-- 地図
+               ※ 現在はイメージ図です。本番では下の <div class="access-map__canvas"> を
+                 Googleマップの埋め込みコード（共有 → 地図を埋め込む）に差し替えてください。例：
+                 <iframe class="access-map__iframe" src="https://www.google.com/maps/embed?pb=..." title="BODY RESET STUDIO の地図"
+                         loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe> -->
+          <div class="access-map reveal">
+            <div class="access-map__canvas" role="img" aria-label="地図：表参道駅から徒歩5分、BODY RESET STUDIO（渋谷区〇〇1-2-3 サンプルビル2F）の位置を示すイメージ図">
+              <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="450" fill="#EFE7DC"/>
+                <!-- 街区 -->
+                <g fill="#E6DACB">
+                  <rect x="20" y="20" width="150" height="110" rx="4"/><rect x="200" y="20" width="170" height="110" rx="4"/>
+                  <rect x="20" y="170" width="150" height="120" rx="4"/><rect x="200" y="170" width="170" height="120" rx="4"/>
+                  <rect x="20" y="330" width="150" height="100" rx="4"/><rect x="200" y="330" width="170" height="100" rx="4"/>
+                  <rect x="410" y="330" width="170" height="100" rx="4"/>
+                </g>
+                <!-- 公園（緑地） -->
+                <rect x="410" y="20" width="170" height="270" rx="4" fill="#DCE3DC"/>
+                <!-- 道路 -->
+                <g stroke="#FAF7F2" stroke-linecap="round">
+                  <path d="M0 150 H600" stroke-width="22"/>
+                  <path d="M390 0 V450" stroke-width="22"/>
+                  <path d="M0 310 H600" stroke-width="12"/>
+                  <path d="M185 0 V450" stroke-width="12"/>
+                </g>
+                <!-- 徒歩ルート -->
+                <path d="M390 380 V310 H300 V235" fill="none" stroke="#AB6347" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+                <!-- 駅 -->
+                <g transform="translate(390 392)">
+                  <circle r="16" fill="#3F5547"/>
+                  <text y="5" text-anchor="middle" font-size="14" fill="#FAF7F2" font-family="sans-serif">駅</text>
+                </g>
+                <text x="414" y="420" font-size="15" fill="#3A3530" font-family="sans-serif">表参道駅</text>
+                <text x="70" y="143" font-size="12" fill="#8C7B6B" font-family="sans-serif" letter-spacing="2">表参道</text>
+                <!-- ピン -->
+                <g transform="translate(300 222)">
+                  <ellipse cx="0" cy="14" rx="12" ry="4" fill="rgba(58,53,48,.18)"/>
+                  <path d="M0 12 C-16 -6 -18 -14 -18 -22 A18 18 0 0 1 18 -22 C18 -14 16 -6 0 12Z" fill="#AB6347"/>
+                  <circle cy="-22" r="7" fill="#FAF7F2"/>
+                </g>
+              </svg>
+              <p class="access-map__label"><span class="en">BODY RESET STUDIO</span>サンプルビル 2F</p>
+            </div>
+            <a class="access-map__link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A1%A8%E5%8F%82%E9%81%93%E9%A7%85" target="_blank" rel="noopener">
+              表参道駅の地図を開く
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+
+          <div class="reveal delay-1">
+            <dl class="info-table info-table--flush">
+              <div class="info-table__row"><dt>店舗名</dt><dd>BODY RESET STUDIO（ボディリセットスタジオ）</dd></div>
+              <div class="info-table__row"><dt>業態</dt><dd>女性専用 ピラティス×整体サロン（完全個室・パーソナル）</dd></div>
+              <div class="info-table__row"><dt>住所</dt><dd>〒150-0000<br>東京都渋谷区〇〇1-2-3 サンプルビル2F</dd></div>
+              <div class="info-table__row"><dt>最寄り駅</dt><dd>表参道駅 徒歩5分</dd></div>
+              <div class="info-table__row"><dt>営業時間</dt><dd>10:00〜21:00<span class="info-table__sub">（最終受付 20:00）</span></dd></div>
+              <div class="info-table__row"><dt>定休日</dt><dd>不定休<span class="info-table__sub">（Instagramでお知らせします）</span></dd></div>
+              <div class="info-table__row"><dt>電話番号</dt><dd><a href="tel:0300001234">03-0000-1234</a></dd></div>
+              <div class="info-table__row"><dt>メール</dt><dd><a href="mailto:info@example.com">info@example.com</a></dd></div>
+              <div class="info-table__row"><dt>料金</dt><dd>初回体験 3,980円／月2回 17,600円／月4回 30,800円／月8回 57,200円／回数券（5回） 44,000円（すべて税込）</dd></div>
+              <div class="info-table__row"><dt>お支払い</dt><dd>現金、クレジットカード、電子マネー</dd></div>
+            </dl>
+            <p class="updated">最終更新日：<time datetime="2026-12-07">2026年12月7日</time></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. Final CTA / Form ===================== -->
+    <section id="reserve" class="section reserve">
+      <div class="reserve__bg">
+        <img class="img-cover" src="assets/images/reserve-bg.webp" alt="" loading="lazy" decoding="async" width="990" height="1000">
+      </div>
+
+      <div class="container reserve__inner">
+        <div class="reserve__copy reveal">
+          <p class="eyebrow">RESERVATION</p>
+          <h2 class="reserve__title">まずは一度、<br>自分の体と<br class="sp-only">向き合う時間を。</h2>
+          <p class="reserve__text">
+            がんばり続けてきた体に、少しだけ立ち止まる時間を。<br class="pc-only">
+            初回体験では、姿勢の状態とこれからのケアの方向性を<br class="pc-only">わかりやすくお伝えします。
+          </p>
+          <ul class="check-list">
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>初回体験 3,980円（税込・約90分）</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>無理な勧誘は一切ありません</li>
+            <li><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ウェア・タオル無料レンタル</li>
+          </ul>
+          <p class="reserve__tel">お電話でのご予約：<a href="tel:0300001234">03-0000-1234</a></p>
+        </div>
+
+        <div class="form-card reveal delay-1">
+          <h3 class="form-card__title">体験予約フォーム</h3>
+          <p class="form-card__sub">24時間受付・1分で入力完了</p>
+
+          <!-- LINE予約：本番では公式アカウントの友だち追加URL（https://lin.ee/〇〇）へのリンクに置き換える -->
+          <div class="quick-book">
+            <button type="button" class="btn btn--line btn--block js-line-demo" aria-describedby="lineNote">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l3.6-2.4C19 18.9 22 15.3 22 11c0-4.4-4.5-8-10-8z"/></svg>
+              LINEで予約・相談する
+            </button>
+            <p id="lineNote" class="quick-book__note" aria-live="polite">友だち追加後、トークで空き状況をご案内します</p>
+            <p class="quick-book__divider"><span>またはフォームで予約</span></p>
+          </div>
+
+          <!-- 本番では action（送信先URL）と method="post" を設定。送信後は /trial/thanks/ 等の完了ページへ遷移させると成果計測しやすい -->
+          <form id="reserveForm" class="form" novalidate>
+            <div>
+              <label for="name" class="form__label">お名前<span class="required">必須</span></label>
+              <input id="name" name="name" type="text" class="field" placeholder="山田 花子" autocomplete="name" required aria-describedby="name-error">
+              <p id="name-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label for="email" class="form__label">メールアドレス<span class="required">必須</span></label>
+              <input id="email" name="email" type="email" class="field" placeholder="hanako@example.com" autocomplete="email" required aria-describedby="email-error">
+              <p id="email-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label for="tel" class="form__label">電話番号<span class="required">必須</span></label>
+              <input id="tel" name="tel" type="tel" class="field" placeholder="090-0000-0000" autocomplete="tel" required aria-describedby="tel-error">
+              <p id="tel-error" class="field-error" hidden></p>
+            </div>
+            <!-- 空き枠の表示：本番では予約システムの空き状況と連動させる（ここでは JS で今日から数日分のサンプルを表示） -->
+            <fieldset class="form__fieldset slots" hidden>
+              <legend class="form__label">直近の空き枠<span class="slots__sample">サンプル表示</span></legend>
+              <p class="slots__help">選ぶと、下のご希望日・時間帯に入力されます。</p>
+              <div class="slots__list"></div>
+            </fieldset>
+            <div class="form__grid">
+              <div>
+                <label for="date" class="form__label">ご希望日</label>
+                <input id="date" name="date" type="date" class="field">
+              </div>
+              <div>
+                <label for="time" class="form__label">ご希望時間帯</label>
+                <select id="time" name="time" class="field">
+                  <option>指定なし</option>
+                  <option>10:00〜13:00</option>
+                  <option>13:00〜17:00</option>
+                  <option>17:00〜20:00</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="form__fieldset">
+              <legend class="form__label">気になるお悩み（任意・複数選択可）</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="concerns[]" value="肩こり・首こり"><span>肩こり・首こり</span></label>
+                <label class="chip"><input type="checkbox" name="concerns[]" value="腰痛"><span>腰痛</span></label>
+                <label class="chip"><input type="checkbox" name="concerns[]" value="猫背・姿勢改善"><span>猫背・姿勢改善</span></label>
+                <label class="chip"><input type="checkbox" name="concerns[]" value="産後ケア"><span>産後ケア</span></label>
+                <label class="chip"><input type="checkbox" name="concerns[]" value="運動不足解消"><span>運動不足解消</span></label>
+              </div>
+            </fieldset>
+            <div>
+              <label for="concern" class="form__label">その他・詳しい内容（任意）</label>
+              <textarea id="concern" name="concern" rows="3" class="field" placeholder="例）デスクワークで夕方になると肩が重くなります"></textarea>
+            </div>
+            <label class="form__agree">
+              <input id="agree" type="checkbox" name="agree" required aria-describedby="agree-error">
+              <span><a href="privacy.html">プライバシーポリシー</a>に同意する</span>
+            </label>
+            <p id="agree-error" class="field-error field-error--agree" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block">
+              この内容で予約する
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form__note">※ 送信後、サロンからのご連絡をもってご予約確定となります。</p>
+          </form>
+
+          <div id="formThanks" class="thanks" tabindex="-1" hidden>
+            <div class="thanks__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="thanks__title">ご予約ありがとうございます</p>
+            <p class="thanks__text">内容を確認のうえ、24時間以内に<br>ご連絡いたします。<br>当日お会いできるのを楽しみにしております。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== [共通] 10. Footer ===================== -->
+  <!-- 店舗名・住所・電話番号（NAP）は全ページ・Googleビジネスプロフィールと一字一句そろえる -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="logo logo--light">
+          <span class="logo__main">BODY RESET</span>
+          <span class="logo__sub">STUDIO — PILATES &amp; BODYCARE</span>
+        </p>
+        <p class="site-footer__catch">姿勢から整える、<br>ピラティス×整体サロン。</p>
+        <div class="social">
+          <!-- SNSリンク：ポートフォリオでは実在の他人のアカウントにつながらないよう "#" にしている。実案件では各アカウントのURLに -->
+          <a href="#" aria-label="Instagram（準備中）" class="social__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="LINE（準備中）" class="social__link">LINE</a>
+        </div>
+      </div>
+      <div>
+        <p class="site-footer__heading">ACCESS</p>
+        <address class="site-footer__text">
+          〒150-0000<br>
+          東京都渋谷区〇〇1-2-3<br>
+          サンプルビル2F
+          <span class="site-footer__sub">表参道駅 徒歩5分</span>
+        </address>
+        <a href="#access" class="site-footer__more">アクセスを見る</a>
+      </div>
+      <div>
+        <p class="site-footer__heading">CONTACT</p>
+        <address class="site-footer__text">
+          <a href="tel:0300001234" class="site-footer__contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            <span class="en site-footer__tel">03-0000-1234</span>
+          </a>
+          <a href="mailto:info@example.com" class="site-footer__contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>info@example.com</span>
+          </a>
+        </address>
+      </div>
+      <div>
+        <p class="site-footer__heading">OPEN</p>
+        <p class="site-footer__text">
+          10:00〜21:00
+          <span class="site-footer__sub">最終受付 20:00</span>
+          <span class="site-footer__sub">定休日：不定休</span>
+        </p>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#about">選ばれる理由</a>
+        <a href="#program">プログラム</a>
+        <a href="#price">料金</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#access">アクセス</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="case-study.html">このサイトの制作について</a>
+        <!-- 組み込み時に追加するリンク例（ページ作成後にコメントを外す）
+        <a href="/trainer/">トレーナー紹介</a>
+        <a href="/column/">コラム</a>
+        <a href="/company/">運営会社</a>
+        -->
+      </nav>
+      <p class="copyright"><small>&copy; <span class="js-year">2026</span> BODY RESET STUDIO</small></p>
+    </div>
+    <!-- ポートフォリオ用の注記：実案件で使うときは削除 -->
+    <div class="container">
+      <p class="portfolio-note">本サイトはポートフォリオ用に制作した架空の店舗サイトです。店舗名・住所・電話番号・メールアドレス・料金・お客様の声・トレーナー情報はすべて架空のもので、実在の人物・団体とは関係ありません。画像は生成AIで作成しています。</p>
+    </div>
+  </footer>
+
+  <!-- スマホ固定の予約ボタン -->
+  <aside class="fixed-cta" aria-label="体験予約">
+    <a href="#reserve" class="btn btn--primary">
+      <span class="fixed-cta__badge">初回 3,980円</span>
+      体験を予約する
+    </a>
+  </aside>
+
+</body>
+</html>

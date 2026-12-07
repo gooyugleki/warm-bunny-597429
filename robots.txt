@@ -1,0 +1,31 @@
+# robots.txt — サイトのルート（https://warm-bunny-597429.netlify.app/robots.txt）に設置
+
+# 通常の検索エンジン
+User-agent: *
+Allow: /
+
+# --- AI検索・AIアシスタント経由の参照（引用・回答に使われる。許可推奨） ---
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# --- AIの学習用クローラー（許可するかは方針次第。拒否する場合は Allow を Disallow に） ---
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://warm-bunny-597429.netlify.app/sitemap.xml
